@@ -173,7 +173,7 @@ try{Object.assign(SIGS,JSON.parse(localStorage.getItem(SK2)||"{}"))}catch(e){}
 function saveSigs(){try{const ks=Object.keys(SIGS).sort((a,b)=>(parseInt(b,10)||0)-(parseInt(a,10)||0)).slice(0,25),o={};ks.forEach(k=>o[k]=SIGS[k]);localStorage.setItem(SK2,JSON.stringify(o))}catch(e){}}
 const QK=KEY+"-pending";let PQ=[];try{PQ=JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){}
 function saveQ(){try{localStorage.setItem(QK,JSON.stringify(PQ))}catch(e){toast("This device is low on storage. Reconnect to the internet soon.")}}
-function enqueue(o){if(o.op==="dir"||o.op==="hdr")PQ=PQ.filter(x=>x.op!==o.op);PQ.push(o);saveQ();flush()}
+let LC=0;function enqueue(o){LC++;if(o.op==="dir"||o.op==="hdr")PQ=PQ.filter(x=>x.op!==o.op);PQ.push(o);saveQ();flush()}
 let VER=null,flushing=false,online=true;
 PQ.forEach(x=>delete x.busy);
 function status(m,bad){const e=$("sync");if(!e)return;e.textContent=m;e.classList.toggle("bad",!!bad)}
@@ -193,8 +193,9 @@ async function flush(){if(flushing||!PQ.length)return;flushing=true;status("Savi
    if(r&&r.dno){const t=S.tickets.find(x=>x.no===(r.renamed||o.t.no)||x.no===o.t.no);if(t)t.dno=r.dno;toast("Docket number "+o.t.dno+" was already used on the other device, so this ticket got docket "+r.dno+".")}
    if(r&&r.renamed){PQ.forEach(x=>{if(x.op==="mail"&&x.no===o.t.no)x.no=r.renamed});saveQ();const t=S.tickets.find(x=>x.no===o.t.no);if(t)t.no=r.renamed;SIGS[r.renamed]=SIGS[o.t.no];toast("Ticket number "+o.t.no+" was already used on the other device, so this ticket was saved as "+r.renamed+".")}
   }
-  online=true;status(okMsg());pull(true)}
- catch(e){PQ.forEach(x=>delete x.busy);online=false;status(offMsg(),true)}finally{flushing=false}}
+  online=true;status(okMsg())}
+ catch(e){PQ.forEach(x=>delete x.busy);online=false;status(offMsg(),true)}finally{flushing=false}
+ if(online&&!PQ.length)pull(true)}
 const putTicket=(t,old)=>{SIGS[t.no]={sigO:t.sigO||"",sigD:t.sigD||"",sigR:t.sigR||""};saveSigs();t._full=1;persist();PQ=PQ.filter(x=>x.busy||!(x.op==="save"&&x.t.no===t.no&&x.old===(old||"")&&old));saveQ();enqueue({op:"save",t:JSON.parse(JSON.stringify(t)),old:old||""})};
 const delTicket=no=>{persist();enqueue({op:"del",no})};
 const putDir=()=>{persist();enqueue({op:"dir",dir:JSON.parse(JSON.stringify(S.dir))})};
@@ -215,9 +216,11 @@ function applyRemote(d){const busy=!$("sigx").hidden||(document.activeElement&&$
    FIELDS.forEach(f=>{if(!String(m[f]||"").trim()&&String(here[f]||"").trim())m[f]=here[f]});
    loadTicket(m).then(()=>{SIG={o:SIG.o||keep.o,d:SIG.d||keep.d,r:SIG.r||keep.r,pickup:SIG.pickup||keep.pickup};renderSigs();showStage()});toast("Ticket "+was+" was updated on another device.")}}}
 let firstPull=true;
-async function pull(force){if(flushing||PQ.length)return;
+async function pull(force){if(flushing||PQ.length)return;const lc=LC;
  try{const v=await call("getVersion");if(!force&&v===VER){if(!online){online=true;status(okMsg())}return}
-  const d=JSON.parse(await call("getAll"));VER=d.version;online=true;
+  const d=JSON.parse(await call("getAll"));online=true;
+  // something was changed on this device while the sheet was being read: that copy is out of date, so skip it
+  if(lc!==LC||flushing||PQ.length)return;VER=d.version;
   if(firstPull){firstPull=false;
    if(!d.tickets.length&&!["carriers","senders","receivers","products"].some(k=>d.dir[k].length)){
     if(await ask("The Google Sheet is empty. Load your directory (freight providers, senders, receivers, products) and docket header into it?","Load them","Not now")){
