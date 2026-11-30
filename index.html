@@ -52,7 +52,19 @@ canvas.pad{width:100%;height:120px;background:#fff;border:1px solid var(--bd);bo
 #print{display:none}
 label.req{color:#c62828!important;font-weight:700}input.req{border-color:#c62828!important;box-shadow:0 0 0 1px #c62828}.sp.req{border-color:#c62828;box-shadow:0 0 0 1px #c62828}.sp.req .spl{color:#c62828;font-weight:700}.reqnote{color:#c62828;font-size:12px;margin-top:3px}
 .stage{padding:10px 12px;border-radius:8px;background:var(--card);border:1px solid var(--bd);margin:0 0 12px}.stage.ok{border-color:var(--ac);color:var(--ac)}
-tr.open td{background:#fff6e0;color:#000;height:86px}tr.open{cursor:pointer}tr.open:active td{background:#ffe9b0}.badge{display:inline-block;background:#e8a317;color:#000;font-weight:700;font-size:12px;padding:3px 10px;border-radius:10px}.badge.bgreen{background:#2e7d32;color:#fff}.tab.attn{background:#1565c0;border-color:#1565c0;color:#fff}.tab.attn.on{box-shadow:0 0 0 3px #90caf9}.attnnote{display:none;margin:0 0 8px;color:#1565c0;font-weight:700;font-size:13px}.attncard{border-color:#1565c0!important;box-shadow:0 0 0 1px #1565c0}.attncard .attnnote{display:block}.wotag{color:#e8a317;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.3px}.tapnote{font-size:11px;color:#7a4b00;margin-top:4px}.need{font-size:12px;color:#7a4b00;white-space:normal;min-width:160px}
+tr.open td{background:#fff6e0;color:#000;height:86px}tr.open{cursor:pointer}tr.open:active td{background:#ffe9b0}.badge{display:inline-block;background:#e8a317;color:#000;font-weight:700;font-size:12px;padding:3px 10px;border-radius:10px}.badge.bgreen{background:#2e7d32;color:#fff}.tab.attn{background:#1565c0;border-color:#1565c0;color:#fff}.tab.attn.on{box-shadow:0 0 0 3px #90caf9}.attnnote{display:none;margin:0 0 8px;color:#1565c0;font-weight:700;font-size:13px}.attncard{border-color:#1565c0!important;box-shadow:0 0 0 1px #1565c0}.attncard .attnnote{display:block}.wotag{color:#e8a317;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.3px}.tapnote{font-size:11px;color:#7a4b00;margin-top:4px}
+.tsplit{display:grid;grid-template-columns:340px minmax(0,1fr);gap:12px;align-items:start}
+.tlist{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:auto;max-height:calc(100vh - 210px)}
+.tli{padding:10px 12px;border-bottom:1px solid var(--bd);position:relative;cursor:pointer;border-left:5px solid transparent}
+.tli:last-child{border-bottom:0}.tli.sel{background:#e6f2ec;border-left-color:var(--ac);color:#1d1d1b}.tli.op{background:#fff6e0;color:#1d1d1b}.tli:active{filter:brightness(.96)}
+.tli .no{color:#c62828;font-weight:800;font-size:17px;margin-right:6px}.tli .nm{font-weight:600;margin-top:2px;padding-right:4px}.tli .sub{font-size:12px;color:var(--mu)}.tli.sel .sub,.tli.op .sub{color:#555}
+.tli .nt{position:absolute;right:12px;top:11px;font-weight:700;font-variant-numeric:tabular-nums}.tli .nt.mu{font-weight:400;font-size:12px}
+.tdet{position:sticky;top:8px;margin:0}.tdh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.tdh .big{font-size:26px;font-weight:800;color:#c62828}
+.tacts{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}.tacts button{min-height:50px;padding:10px 20px;font-size:16px;font-weight:600}
+.kv{width:100%;border-collapse:collapse}.kv td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}.kv td.k{color:var(--mu);font-size:13px;width:130px}
+.wts{display:flex;gap:12px;margin-top:14px}.wts div{flex:1;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.wts span{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;font-weight:400}.wts .net{background:#e6f2ec;color:#1f6f4a}
+.wsplit{font-size:13px;color:var(--mu);margin-top:8px}.tback{display:none}
+@media (max-width:760px){.tsplit{grid-template-columns:minmax(0,1fr)}.kv tr{display:grid;grid-template-columns:118px minmax(0,1fr)}.wts div{font-size:16px;padding:8px 10px}.kv td{border-bottom:0}.kv tr{border-bottom:1px solid var(--bd)}.kv td[colspan]{grid-column:2}.tacts{display:grid;grid-template-columns:1fr 1fr}.tlist{max-height:none}.tsplit .tdet{display:none}.tsplit.showdet .tlist{display:none}.tsplit.showdet .tdet{display:block;position:static}.tback{display:inline-block;margin-bottom:10px}.tacts button{padding:10px}.wts{flex-wrap:wrap}.kv td.k{width:96px}}.need{font-size:12px;color:#7a4b00;white-space:normal;min-width:160px}
 [hidden]{display:none!important}
 .sps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .sp{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:8px;gap:6px}
@@ -81,7 +93,7 @@ button:disabled{opacity:.45;cursor:default}#complete:disabled{background:#bdbdbd
 <div class="card"><div class="row"><input id="q" placeholder="Search tickets" style="max-width:260px"><span id="tot" hidden></span>
 <span style="flex:1"></span>
 <button class="sm" id="fromtk">Add names from tickets to directory</button><button class="sm" id="expcsv">Download CSV</button><button class="sm" id="expjson">Backup</button><button class="sm" id="impjson">Restore</button><input type="file" id="impfile" accept=".json" hidden></div></div>
-<div class="card scroll"><table><thead><tr><th>WB no.</th><th>Docket</th><th>Status</th><th>Date</th><th>Rego</th><th>Carrier</th><th>Receiver</th><th>Product</th><th class="n">Tare (kg)</th><th class="n">Gross (kg)</th><th class="n">Net (kg)</th><th></th></tr></thead><tbody id="rows"></tbody></table><p class="mu" id="empty">No tickets yet. Use New ticket to add one.</p></div>
+<div class="tsplit" id="tsplit"><div class="tlist" id="rows"></div><div class="tdet card" id="tdet"></div></div><p class="mu" id="empty">No tickets yet. Use New ticket to add one.</p>
 </section>
 
 <section id="v-new" hidden>
@@ -419,20 +431,39 @@ function sortKey(t){const d=String(t.dt||"").trim();let m=d.match(/^(\d{1,2})\/(
 function fmtDt(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);return m?m[3]+"/"+m[2]+"/"+m[1]+" "+m[4]+":"+m[5]:String(d||"")}
 function render(){const q=$("q").value.toLowerCase();
  const list=[...S.tickets].sort((a,b)=>(b.status==="open")-(a.status==="open")||sortKey(b).localeCompare(sortKey(a))||(parseInt(b.no,10)||0)-(parseInt(a.no,10)||0)).filter(t=>!q||JSON.stringify({...t,sigO:0,sigD:0,sigR:0}).toLowerCase().includes(q));
- $("rows").innerHTML=list.map(t=>{const T=tot(t.w,t.wo),n=esc(t.no),sumT=t.w.reduce((a,x)=>a+(has(x.t)?num(x.t):0),0),sumG=t.w.reduce((a,x)=>a+(has(x.g)?num(x.g):0),0);const op=t.status==="open",ok=!op&&synced(t);return`<tr class="${op?"open":""}" ${op?`data-open="${n}"`:""}><td>${n}</td><td>${esc(t.dno||(!op&&saleType(t.product)?t.no:""))}</td><td>${op?`<span class="badge">OPEN</span><div class="tapnote">Tap to continue</div>`:`<span class="badge ${ok?"bgreen":""}" title="${ok?"Saved to the Google Sheet and emailed":"Still sending: keep the tablet connected"}">COMPLETE</span>`}</td><td>${esc(fmtDt(t.dt))}</td><td>${esc(t.rego)}</td><td>${esc(t.carrier)}</td><td>${esc(t.receiver)}</td><td>${t.wo?`<span class="wotag">Weigh only</span>${t.product?`<div class="mu" style="font-size:12px">${esc(t.product)}</div>`:""}`:esc(t.product)}</td><td class="n">${sumT?fmt(sumT):""}</td><td class="n">${sumG?fmt(sumG):""}</td><td class="n">${t.status==="open"?"":fmt(T.n)}</td><td>${op?"":`<button class="sm" data-a="p" data-n="${n}">Print</button> <button class="sm" data-a="m" data-n="${n}">Email</button> <button class="sm" data-a="e" data-n="${n}">Edit</button> <button class="sm dg" data-a="d" data-n="${n}">Delete</button>`}</td></tr>`}).join("");
+ if(selNo!==null&&!list.some(t=>t.no===selNo&&t.status!=="open"))selNo=null;
+ if(selNo===null){const f=list.find(t=>t.status!=="open");selNo=f?f.no:null}
+ $("rows").innerHTML=list.map(t=>{const T=tot(t.w,t.wo),n=esc(t.no),op=t.status==="open",ok=!op&&synced(t);
+  const nt=op?`<span class="nt mu">in progress</span>`:t.wo?`<span class="nt"><span class="wotag">Weigh only</span></span>`:`<span class="nt">${fmt(T.n)} kg</span>`;
+  return`<div class="tli${op?" op":""}${!op&&t.no===selNo?" sel":""}" ${op?`data-open="${n}"`:`data-sel="${n}"`}><div><span class="no">#${n}</span>${op?`<span class="badge">OPEN</span>`:`<span class="badge ${ok?"bgreen":""}">COMPLETE</span>`}</div>${nt}<div class="nm">${esc(t.receiver||"(no receiver yet)")}</div><div class="sub">${esc(fmtDt(t.dt))}${t.carrier?" · "+esc(t.carrier):""}${op?" · Tap to continue":""}</div></div>`}).join("");
+ renderDet();
  $("empty").hidden=list.length>0;const tn=list.reduce((a,t)=>a+tot(t.w,t.wo).n,0);$("tot").textContent=list.length+" tickets, "+fmt(tn)+" kg net";
  }
+let selNo=null;
+function renderDet(){const d=$("tdet"),t=S.tickets.find(x=>x.no===selNo);if(!t){d.hidden=true;$("tsplit").classList.remove("showdet");return}d.hidden=false;
+ const T=tot(t.w,t.wo),n=esc(t.no),ok=synced(t),dno=t.dno||(saleType(t.product)?t.no:"");
+ const kv=(a,b,c,e)=>`<tr><td class="k">${a}</td><td>${b}</td><td class="k">${c}</td><td>${e}</td></tr>`;
+ const ws=t.w.map((x,i)=>has(x.t)||has(x.g)?`${i+1}: ${has(x.t)?fmt(num(x.t)):"–"} / ${has(x.g)?fmt(num(x.g)):"–"}`:"").filter(Boolean);
+ d.innerHTML=`<button class="sm tback" data-a="b">‹ Back to list</button><div class="tdh"><span class="big">Ticket #${n}</span>${dno?`<span class="mu">Docket ${esc(dno)}</span>`:""}<span class="badge ${ok?"bgreen":""}">COMPLETE</span>${t.wo?`<span class="wotag">Weigh only</span>`:""}</div>
+ <div class="tacts"><button data-a="p" data-n="${n}">🖨 Print</button><button data-a="m" data-n="${n}">✉ Email</button><button data-a="e" data-n="${n}">✎ Edit</button><button class="dg" data-a="d" data-n="${n}">🗑 Delete</button></div>
+ <table class="kv">${kv("Date",esc(fmtDt(t.dt)),"Rego",esc(t.rego))}${kv("Freight provider",esc(t.carrier),"Driver",esc(t.driver))}${kv("Sender",esc(t.sender),"Receiver",esc(t.receiver))}${kv("Product",t.wo?`<span class="wotag">Weigh only</span>${t.product?" "+esc(t.product):""}`:esc(t.product),"Bales",esc(t.bales))}${t.ref?kv("Order / ref",esc(t.ref),"",""):""}${t.notes?`<tr><td class="k">Notes</td><td colspan="3">${esc(t.notes)}</td></tr>`:""}</table>
+ <div class="wts"><div><span>Tare</span>${fmt(T.t)} kg</div><div><span>Gross</span>${fmt(T.g)} kg</div><div class="net"><span>Net</span>${t.wo?"–":fmt(T.n)+" kg"}</div></div>
+ ${ws.length>1?`<div class="wsplit">Weighings (tare / gross): ${ws.join(" · ")}</div>`:""}
+ <div class="mu" style="margin-top:10px">${ok?"✓ Saved to the Google Sheet"+(t.emailed&&t.emailed!=="skipped"&&t.emailed!=="No email address set"&&t.emailed!=="Before tracking"?" and emailed to the office "+esc(t.emailed):""):"Still sending: keep the tablet connected."}</div>`}
 function renderDirs(){["carriers","senders","receivers","products"].forEach(k=>{if(!$("dl-"+k).contains(document.activeElement))renderDir(k)});updateAttn()}
 function fillHdr(){try{const m=localStorage.getItem(KEY+"-mailerr");if(m){$("mailerr").textContent="Last email problem: "+m;$("mailerr").hidden=false}}catch(e){}if($("v-hdr").contains(document.activeElement))return;$("h-name").value=S.hdr.name||"";$("h-abn").value=S.hdr.abn||"";$("h-addr").value=S.hdr.addr||"";["contact","phone","email","web","mail1","mail2","mail3"].forEach(k=>$("h-"+k).value=S.hdr[k]||"");$("h-next").value=S.hdr.next||1;$("h-dnext").value=S.hdr.dnext||S.hdr.next||1}
 $("q").oninput=render;
-$("rows").onclick=async e=>{const b=e.target.closest("button");
- if(!b){const tr=e.target.closest("tr[data-open]");if(tr){const t=S.tickets.find(x=>x.no===tr.dataset.open);if(t)await loadTicket(t)}return}const t=S.tickets.find(x=>x.no===b.dataset.n);if(!t)return;const a=b.dataset.a;
+$("tsplit").onclick=async e=>{const b=e.target.closest("button");
+ if(!b){const tr=e.target.closest("[data-open]");if(tr){const t=S.tickets.find(x=>x.no===tr.dataset.open);if(t)await loadTicket(t);return}
+  const sl=e.target.closest("[data-sel]");if(sl){selNo=sl.dataset.sel;render();$("tsplit").classList.add("showdet");if(innerWidth<=760)$("tsplit").scrollIntoView()}return}
+ if(b.dataset.a==="b"){$("tsplit").classList.remove("showdet");return}
+ const t=S.tickets.find(x=>x.no===b.dataset.n);if(!t)return;const a=b.dataset.a;
  if(a==="p"||a==="m"){await withSigs(t)}
  
  if(a==="p")preview(t);
  if(a==="m"){if(![S.hdr.mail1,S.hdr.mail2,S.hdr.mail3].some(x=>x&&x.includes("@"))){toast("Add an email address in Business info first.");return}
   if(await ask("Email ticket "+t.no+" to the office again?","Send","Cancel")){toast("Sending ticket "+t.no+"…");enqueue({op:"mail",no:t.no})}}
- if(a==="d"&&await ask("Delete ticket "+t.no+"? This cannot be undone."+(t.status!=="open"&&hasMail()?" The office will be emailed that it was deleted.":""),"Delete","Cancel")){S.tickets=S.tickets.filter(x=>x!==t);delTicket(t.no);render()}
+ if(a==="d"&&await ask("Delete ticket "+t.no+"? This cannot be undone."+(t.status!=="open"&&hasMail()?" The office will be emailed that it was deleted.":""),"Delete","Cancel")){S.tickets=S.tickets.filter(x=>x!==t);delTicket(t.no);$("tsplit").classList.remove("showdet");render()}
  if(a==="e")await loadTicket(t)};
 
 $("fromtk").onclick=()=>{let n=0;[["carrier","carriers"],["sender","senders"],["receiver","receivers"],["product","products"]].forEach(([f,k])=>S.tickets.forEach(t=>{const v=(t[f]||"").trim();if(v&&!S.dir[k].some(e=>e.name.toLowerCase()===v.toLowerCase())){S.dir[k].push({name:v});n++}}));if(n)putDir();renderDirs();toast(n?n+" names added to the directory.":"No new names found in your tickets.")};
