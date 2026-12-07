@@ -58,7 +58,7 @@ tr.open td{background:#fff6e0;color:#000;height:86px}tr.open{cursor:pointer}tr.o
 .tli{padding:10px 12px;border-bottom:1px solid var(--bd);position:relative;cursor:pointer;border-left:5px solid transparent}
 .tli:last-child{border-bottom:0}.tli.sel{background:#e6f2ec;border-left-color:var(--ac);color:#1d1d1b}.tli.op{background:#fff6e0;color:#1d1d1b}.tli:active{filter:brightness(.96)}
 .tli .no{color:#c62828;font-weight:800;font-size:17px;margin-right:6px}.tli .nm{font-weight:600;margin-top:2px;padding-right:4px}.tli .sub{font-size:12px;color:var(--mu)}.tli.sel .sub,.tli.op .sub{color:#555}
-.tli .nt{position:absolute;right:12px;top:11px;font-weight:700;font-variant-numeric:tabular-nums}.tli .nt.mu{font-weight:400;font-size:12px}
+.tli .truck{font-size:13px;margin-top:3px;color:#5c4300}.tli .nt{position:absolute;right:12px;top:11px;font-weight:700;font-variant-numeric:tabular-nums}.tli .nt.mu{font-weight:400;font-size:12px}
 .tdet{position:sticky;top:8px;margin:0}.tdh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.tdh .big{font-size:26px;font-weight:800;color:#c62828}
 .tacts{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}.tacts button{min-height:50px;padding:10px 20px;font-size:16px;font-weight:600}
 .kv{width:100%;border-collapse:collapse}.kv td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}.kv td.k{color:var(--mu);font-size:13px;width:130px}
@@ -435,7 +435,7 @@ function render(){const q=$("q").value.toLowerCase();
  if(selNo===null){const f=list.find(t=>t.status!=="open");selNo=f?f.no:null}
  $("rows").innerHTML=list.map(t=>{const T=tot(t.w,t.wo),n=esc(t.no),op=t.status==="open",ok=!op&&synced(t);
   const nt=op?`<span class="nt mu">in progress</span>`:t.wo?`<span class="nt"><span class="wotag">Weigh only</span></span>`:`<span class="nt">${fmt(T.n)} kg</span>`;
-  return`<div class="tli${op?" op":""}${!op&&t.no===selNo?" sel":""}" ${op?`data-open="${n}"`:`data-sel="${n}"`}><div><span class="no">#${n}</span>${op?`<span class="badge">OPEN</span>`:`<span class="badge ${ok?"bgreen":""}">COMPLETE</span>`}</div>${nt}<div class="nm">${esc(t.receiver||"(no receiver yet)")}</div><div class="sub">${esc(fmtDt(t.dt))}${t.carrier?" · "+esc(t.carrier):""}${op?" · Tap to continue":""}</div></div>`}).join("");
+  return`<div class="tli${op?" op":""}${!op&&t.no===selNo?" sel":""}" ${op?`data-open="${n}"`:`data-sel="${n}"`}><div><span class="no">#${n}</span>${op?`<span class="badge">OPEN</span>`:`<span class="badge ${ok?"bgreen":""}">COMPLETE</span>`}</div>${nt}<div class="nm">${esc(t.receiver||"(no receiver yet)")}</div><div class="sub">${esc(fmtDt(t.dt))}${!op&&t.carrier?" · "+esc(t.carrier):""}${op?" · Tap to continue":""}</div>${op?`<div class="truck">${[t.rego?"Rego <b>"+esc(t.rego)+"</b>":"",t.carrier?esc(t.carrier):"",t.driver?"Driver "+esc(t.driver):""].filter(Boolean).join(" · ")||"No truck details yet"}</div>`:""}</div>`}).join("");
  renderDet();
  $("empty").hidden=list.length>0;const tn=list.reduce((a,t)=>a+tot(t.w,t.wo).n,0);$("tot").textContent=list.length+" tickets, "+fmt(tn)+" kg net";
  }
@@ -480,7 +480,10 @@ $("impfile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new Fil
 
 // directory (editable, saves as you type)
 const LBL={carriers:["Owner or depot manager","Second contact"],senders:["Contact 1","Contact 2"],receivers:["Contact 1","Contact 2"]};
-function renderDir(k){const box=$("dl-"+k);box.innerHTML=S.dir[k].map((e,i)=>{const f=(fld,lab,ph)=>`<div><label>${lab}</label><input data-k="${k}" data-i="${i}" data-f="${fld}" value="${esc(e[fld])}" ${ph||""}></div>`;
+function renderDir(k){const box=$("dl-"+k);
+ // freight providers, senders and receivers are listed A to Z (a new, still-unnamed one stays at the bottom)
+ if(k!=="products")S.dir[k].sort((a,b)=>{const x=String(a.name||"").trim(),y=String(b.name||"").trim();return !x-!y||x.localeCompare(y,"en",{sensitivity:"base"})});
+ box.innerHTML=S.dir[k].map((e,i)=>{const f=(fld,lab,ph)=>`<div><label>${lab}</label><input data-k="${k}" data-i="${i}" data-f="${fld}" value="${esc(e[fld])}" ${ph||""}></div>`;
  const c=LBL[k];return`<div class="card" style="background:var(--bg)">${k==="carriers"||k==="receivers"?'<p class="attnnote">Needs a contact name and phone</p>':""}<div class="grid">${f("name","Name")}${k==="senders"?f("code","Sender Code",'style="text-transform:uppercase"'):""}${c?f("c1n",c[0]+" name")+f("c1p",c[0]+" phone",'type="tel"')+f("c2n",c[1]+" name")+f("c2p",c[1]+" phone",'type="tel"'):""}</div><p style="margin:10px 0 0"><button class="sm dg" data-del="${k}" data-i="${i}">Delete</button></p></div>`}).join("")||'<p class="mu">Nothing here yet.</p>'}
 document.addEventListener("input",e=>{const d=e.target.dataset;if(d&&d.k){S.dir[d.k][d.i][d.f]=e.target.value;putDirSoon();updateAttn()}});
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
